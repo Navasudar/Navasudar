@@ -1,23 +1,28 @@
 # நவசுடர் — செம்பை முருகானந்தம்
-இது தமிழ் எழுத்தாளர் தனிப்பட்ட இணையதளத்தின் முதல் static preview.
 
-## அடையாளம்
-- பிராண்ட்: நவசுடர்
-- எழுத்தாளர்: செம்பை முருகானந்தம்
-- கல்வி அடையாளம்: முனைவர் ஜி.பி. முருகானந்தம், இணைப் பேராசிரியர், தமிழ்த்துறை, Bishop Heber College, திருச்சிராப்பள்ளி.
-- உள்ளடக்கம்: கவிதைகள், சிறுகதைகள், கட்டுரைகள், இலக்கிய விமர்சனம், சமகாலச் சிந்தனைகள், விவாதங்கள்.
-- குடும்பப் பின்னணி பொதுப் பக்கங்களில் சேர்க்கப்படவில்லை.
+தமிழ் எழுத்தாளர் தனிப்பட்ட இலக்கிய இணையதளம். Production: https://navasudar.vercel.app
 
-## கோப்புகள்
-- index.html — முகப்புப் பக்கம்
-- archive.html — பிரிவு/படைப்புகள் காப்பகம் (இன்னும் database இணைக்கப்படவில்லை)
-- admin.html — பாதுகாப்பான நிர்வாக அமைப்பு தயாராகும் வரை அறிவிப்புப் பக்கம்
+## அமைப்பு
+- Supabase project: `navasudar-db` (Mumbai / ap-south-1)
+- Project ref: `quuyyqyngogitnbbzqer`
+- Database: `posts`, `admin_users`, `media_assets`, `site_settings`
+- Storage bucket: `navasudar-media`
+- Row Level Security enabled on all public tables.
+- Public visitors can read published posts and public media. Only user IDs in `admin_users` can create/update/delete posts and manage uploads.
+- Frontend uses the Supabase publishable key only. Never add a secret/service_role key to browser code.
 
-## தற்போதைய வரம்பு
-Supabase project இணைக்கப்பட்ட கணக்கில் பட்டியலிடப்படவில்லை. எனவே login, content CRUD, image upload, RLS ஆகியவை இன்னும் அமைக்கப்படவில்லை. நிர்வாக login போலியாகக் காட்டப்படவில்லை.
+## Admin activation
+1. Add the author's email as an Auth user in Supabase Dashboard (Authentication > Users; invite/create user).
+2. After the user signs in once, copy their Auth user UUID.
+3. In SQL Editor run: `insert into public.admin_users(user_id) values ('AUTH-USER-UUID');`
+4. Admin page: https://navasudar.vercel.app/admin.html
 
-## அடுத்த படிகள்
-1. Supabase project-ஐ இந்த ChatGPT-யுடன் இணைக்கப்பட்ட Supabase கணக்கில் பகிரவும்/உருவாக்கவும்.
-2. Auth + RLS + posts + storage அமைப்பை உருவாக்கவும்.
-3. நிர்வாகி மின்னஞ்சலை உறுதி செய்து invite செய்யவும்.
-4. எழுத்தாளரின் உறுதிப்படுத்தப்பட்ட சுயவிவரம், படைப்புகள், புகைப்படம் மற்றும் லோகோக்களைச் சேர்க்கவும்.
+The admin page supports email OTP sign-in, drafts, publishing, editing/deleting posts, and uploading media to Storage.
+
+## Content categories
+poem, short_story, essay, criticism, contemporary_thought, debate, other.
+
+## Notes
+- Author designation is intentionally omitted until its exact official wording is confirmed.
+- Author's own photograph, two logos, social links, verified biography, awards, and books should be added when supplied/confirmed.
+- No family background is included in public copy.
