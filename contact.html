@@ -45,10 +45,10 @@ form label{display:block;font-weight:600;margin:13px 0 5px}input,textarea{width:
 <form id="contactForm">
 <label for="name">உங்கள் பெயர்</label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="உங்கள் பெயர்">
 <label for="email">மின்னஞ்சல் முகவரி</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="உங்கள் மின்னஞ்சல் முகவரி">
-<label for="phone">உங்கள் மொபைல் எண்</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள்">
+<label for="phone">உங்கள் தொலைபேசி எண்</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="உங்கள் தொலைபேசி எண்ணை உள்ளிடுங்கள்">
 <label for="subject">கருத்தின் தலைப்பு</label><input id="subject" name="subject" required maxlength="180" placeholder="செய்தியின் தலைப்பு">
 <label for="message">முழு விளக்கச் செய்தி</label><textarea id="message" name="message" required maxlength="10000" placeholder="உங்கள் செய்தியை இங்கே எழுதுங்கள்…"></textarea>
-<button class="btn" type="submit">தொடர்பு கொள்ள</button>
+<button class="btn" type="submit">செய்தியை அனுப்பு</button>
 <p class="note">அனுப்பு பொத்தானை அழுத்தியதும் உங்கள் சாதனத்தின் மின்னஞ்சல் செயலி திறக்கும். அதில் செய்தியைச் சரிபார்த்து Send / அனுப்பு என்பதை அழுத்தவும்.</p><p class="status" id="status" role="status" aria-live="polite"></p>
 </form></section></div></main>
 <footer class="footer"><div class="wrap footerin"><div><div class="brand" style="color:#f1d9b5">நவசுடர்</div><div class="muted">செம்பை முருகானந்தத்தின் இலக்கியத் தளம்</div></div><div class="muted">© <span id="year"></span> நவசுடர் · <a href="/">முகப்புக்குத் திரும்ப</a></div></div></footer>
@@ -57,7 +57,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('contactForm').addEventListener('submit',function(e){
  e.preventDefault();const name=document.getElementById('name').value.trim();const email=document.getElementById('email').value.trim();const phone=document.getElementById('phone').value.trim();const subject=document.getElementById('subject').value.trim();const message=document.getElementById('message').value.trim();
  if(!name||!email||!phone||!subject||!message){document.getElementById('status').textContent='அனைத்து விவரங்களையும் நிரப்பவும்.';return;}
- const body='பெயர்: '+name+'\nமின்னஞ்சல்: '+email+'\nமொபைல் எண்: '+phone+'\n\nமுழுச் செய்தி:\n'+message;
+ const body='பெயர்: '+name+'\nமின்னஞ்சல்: '+email+'\nதொலைபேசி எண்: '+phone+'\n\nமுழுச் செய்தி:\n'+message;
  document.getElementById('status').textContent='மின்னஞ்சல் செயலி திறக்கப்படுகிறது. அங்கே Send / அனுப்பு என்பதை அழுத்தவும்.';
  window.location.href='mailto:editor.navasudar@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
