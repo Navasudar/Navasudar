@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/works/:slug",
+      "destination": "/api/works?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    }
+  ]
+}
